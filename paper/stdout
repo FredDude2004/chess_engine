@@ -1,0 +1,199 @@
+---------- Posiiton 1 Depth 2 ----------
+
+MiniMax Evaluation: 0
+MiniMax Time Elapsed: 0.00135111s
+Depth: 2
+
+AlphaBeta Evaluation: 0
+AlphaBeta Time Elapsed: 0.000396012s
+Depth: 2
+
+---------- Posiiton 1 Depth 3 ----------
+
+MiniMax Evaluation: 0
+MiniMax Time Elapsed: 0.0298441s
+Depth: 3
+
+AlphaBeta Evaluation: 0
+AlphaBeta Time Elapsed: 0.00218749s
+Depth: 3
+
+---------- Posiiton 1 Depth 4 ----------
+
+MiniMax Evaluation: 0
+MiniMax Time Elapsed: 0.557579s
+Depth: 4
+
+AlphaBeta Evaluation: 0
+AlphaBeta Time Elapsed: 0.00755622s
+Depth: 4
+
+---------- Posiiton 1 Depth 5 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 13.5551s
+Depth: 5
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 0.104175s
+Depth: 5
+
+---------- Posiiton 2 Depth 2 ----------
+
+MiniMax Evaluation: -1
+MiniMax Time Elapsed: 0.00363731s
+Depth: 2
+
+AlphaBeta Evaluation: -1
+AlphaBeta Time Elapsed: 0.00181612s
+Depth: 2
+
+---------- Posiiton 2 Depth 3 ----------
+
+MiniMax Evaluation: 2.5
+MiniMax Time Elapsed: 0.116649s
+Depth: 3
+
+AlphaBeta Evaluation: 2.5
+AlphaBeta Time Elapsed: 0.0153842s
+Depth: 3
+
+---------- Posiiton 2 Depth 4 ----------
+
+MiniMax Evaluation: -0.5
+MiniMax Time Elapsed: 3.39776s
+Depth: 4
+
+AlphaBeta Evaluation: -0.5
+AlphaBeta Time Elapsed: 0.111716s
+Depth: 4
+
+---------- Posiiton 2 Depth 5 ----------
+
+MiniMax Evaluation: 2
+MiniMax Time Elapsed: 117.706s
+Depth: 5
+
+AlphaBeta Evaluation: 2
+AlphaBeta Time Elapsed: 2.0684s
+Depth: 5
+
+---------- Posiiton 3 Depth 2 ----------
+
+MiniMax Evaluation: 0
+MiniMax Time Elapsed: 0.00512764s
+Depth: 2
+
+AlphaBeta Evaluation: 0
+AlphaBeta Time Elapsed: 0.00212164s
+Depth: 2
+
+---------- Posiiton 3 Depth 3 ----------
+
+MiniMax Evaluation: 2.5
+MiniMax Time Elapsed: 0.1891s
+Depth: 3
+
+AlphaBeta Evaluation: 2.5
+AlphaBeta Time Elapsed: 0.044632s
+Depth: 3
+
+---------- Posiiton 3 Depth 4 ----------
+
+MiniMax Evaluation: -0.5
+MiniMax Time Elapsed: 7.29386s
+Depth: 4
+
+AlphaBeta Evaluation: -0.5
+AlphaBeta Time Elapsed: 0.404374s
+Depth: 4
+
+---------- Posiiton 3 Depth 5 ----------
+
+MiniMax Evaluation: 1.5
+MiniMax Time Elapsed: 296.385s
+Depth: 5
+
+AlphaBeta Evaluation: 1.5
+AlphaBeta Time Elapsed: 6.08818s
+Depth: 5
+
+---------- Posiiton 4 Depth 2 ----------
+
+MiniMax Evaluation: -1
+MiniMax Time Elapsed: 0.00515105s
+Depth: 2
+
+AlphaBeta Evaluation: -1
+AlphaBeta Time Elapsed: 0.00184401s
+Depth: 2
+
+---------- Posiiton 4 Depth 3 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 0.168079s
+Depth: 3
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 0.0178811s
+Depth: 3
+
+---------- Posiiton 4 Depth 4 ----------
+
+MiniMax Evaluation: -1
+MiniMax Time Elapsed: 7.29326s
+Depth: 4
+
+AlphaBeta Evaluation: -1
+AlphaBeta Time Elapsed: 0.110856s
+Depth: 4
+
+---------- Posiiton 4 Depth 5 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 266.254s
+Depth: 5
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 1.42408s
+Depth: 5
+
+---------- Posiiton 5 Depth 2 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 0.000701869s
+Depth: 2
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 0.000149359s
+Depth: 2
+
+---------- Posiiton 5 Depth 3 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 0.0078292s
+Depth: 3
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 0.00105327s
+Depth: 3
+
+---------- Posiiton 5 Depth 4 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 0.0940669s
+Depth: 4
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 0.00219478s
+Depth: 4
+
+---------- Posiiton 5 Depth 5 ----------
+
+MiniMax Evaluation: 1
+MiniMax Time Elapsed: 1.13905s
+Depth: 5
+
+AlphaBeta Evaluation: 1
+AlphaBeta Time Elapsed: 0.0115072s
+Depth: 5
