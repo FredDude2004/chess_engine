@@ -72,6 +72,26 @@ double evaluate(chess::Board position)
 	return getMaterialCount(position, chess::Color::WHITE) - getMaterialCount(position, chess::Color::BLACK);
 }
 
+/*
+function minimax(node, depth, maximizingPlayer):
+	if depth == 0 or isTerminal(node):
+		return evaluate(node)
+
+	if maximizingPlayer:
+		bestValue := -∞
+		for each child of getChildren(node):
+			value := minimax(child, depth - 1, false)
+			bestValue := max(bestValue, value)
+		return bestValue
+
+	else:
+		bestValue := +∞
+		for each child of getChildren(node):
+			value := minimax(child, depth - 1, true)
+			bestValue := min(bestValue, value)
+		return bestValue
+*/
+
 double miniMax(chess::Board& position, int depth, chess::Color side, SearchStats& stats)
 {
 	stats.nodesVisited++;
@@ -243,7 +263,7 @@ int main()
 					  << "s\nDepth: " << depth;
 
             report << positions[position] << ","
-                   << "AlphaBeta"
+                   << "AlphaBeta,"
                    << result << ","
                    << depth << ","
                    << elapsed << ","
