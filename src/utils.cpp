@@ -22,6 +22,7 @@ void printBitboard(std::uint64_t bitboard)
 	}
 
 	std::cout << "\n     a b c d e f g h\n\n";
+
 	// print the board as an unsigned integer
 	std::cout << "     Bitboard: " << bitboard << "d\n\n";
 }
