@@ -214,6 +214,7 @@ double miniMax(chess::Board& position, int depth,
         double value = miniMax(position, depth - 1, ~side, stats);
         position.unmakeMove(move);
 
+        // here in a real implementation the move would be returned
         if (side == chess::Color::WHITE)
             best = std::max(best, value);
         else
@@ -291,17 +292,24 @@ if (beta <= alpha) {
 The pruning rule is exact. Alpha-beta does not guess that a branch is unimportant; it uses bounds
 established by other parts of the tree to prove that the branch cannot change the result. As a
 result, a correctly implemented alpha-beta search returns the same minimax score at a fixed depth.
-Its worst-case time complexity is still $O(b^d)$, but with ideal move ordering the number of leaves
-examined can approach $O(b^(d/2))$. In other words, under favorable conditions, alpha-beta can
-search roughly twice as deeply for a similar amount of work. Knuth and Moore's analysis describes
-this behavior and explains why move order matters (@knuth1975alphabeta).
 
-Move order matters because the algorithm can prune only after it has found useful bounds. If it
-examines strong candidate moves early, alpha and beta become restrictive sooner, and more branches
-can be cut off. If it examines poor moves first, it may have to search much more of the tree before
-it discovers that a branch is irrelevant. The experiment uses the move order returned by the chess
-library; it does not add a separate move-ordering heuristic. Its results therefore show the benefit
-of alpha-beta in this implementation, not the best performance that alpha-beta can achieve.
+Its worst-case time complexity is still \(O(b^d)\), where \(b\) is the branching factor and \(d\) is
+the search depth. However, with ideal move ordering, alpha-beta can reduce the number of positions
+it needs to examine to approximately \(O(b^{d/2})\). This is a substantial difference. While minimax
+examines a tree that grows exponentially with depth, alpha-beta can reduce the effective exponent by
+roughly half. This means that, under favorable conditions, alpha-beta can search approximately twice
+as deeply using a similar amount of computational work.
+
+We can express this improvement as a reduction factor. Minimax examines approximately \(b^d\)
+positions, while ideally ordered alpha-beta examines approximately \(b^{d/2}\). Dividing the two
+gives an idealized reduction factor of:
+
+$ R_"theoretical" approx frac(b^d, b^(d/2)) = b^(d/2) $
+
+
+For this comparison, we will use an average branching factor of 35, as introduced earlier in the discussion of chess game trees. This gives us a theoretical reference for how much work alpha-beta could eliminate under favorable conditions. For example, at a search depth of four, the theoretical reduction factor is approximately \(35^2 = 1,225\). In other words, an ideally ordered alpha-beta search could examine roughly one position for every 1,225 positions examined by minimax.
+
+These values represent an idealized best-case comparison rather than a prediction of what every implementation will achieve. The theoretical improvement assumes particularly favorable move ordering, and the actual branching factor varies between positions. Knuth and Moore's analysis describes this behavior and demonstrates the importance of move ordering (@knuth1975alphabeta).
 
 == What the Experiment Shows
 
@@ -416,8 +424,8 @@ library for board state and legal move generation (@disservin_chess_library).
 
 == Implementation and Measurements
 
-The evaluation function counted material only, using the values listed earlier. White's material
-total was subtracted from Black's total, so positive values favored White and negative values
+The evaluation function counted material only, using the values listed earlier. Black's material
+total was subtracted from White's total, so positive values favored White and negative values
 favored Black. The king was ignored in the material count. At each search node, the program recorded
 the total number of nodes visited. It also counted leaf evaluations and, for alpha-beta, cutoff
 events.
@@ -449,18 +457,29 @@ minimax node count. The reported speedup is the median of the five paired wall-c
 depth. A median is used because a single unusually slow timing can pull an arithmetic mean upward,
 especially when the total search time becomes large.
 
+
 #figure(
   table(
     columns: (auto, 1.2fr, 1.2fr, auto, auto, auto),
     align: center,
     inset: 5pt,
-    [*Depth*], [*Minimax nodes*], [*Alpha-beta nodes*], [*Nodes reduced*], [*Cutoffs*], [*Median speedup*],
-    [2], [5,110], [1,557], [69.5%], [137], [2.8x],
-    [3], [181,596], [24,087], [86.7%], [1,008], [7.6x],
-    [4], [6,913,490], [210,188], [97.0%], [18,918], [42.9x],
-    [5], [260,980,552], [3,498,400], [98.7%], [158,332], [99.0x],
+    [*Depth*],
+    [*Minimax nodes*],
+    [*Alpha-beta nodes*],
+    [*Reduction*],
+    [*Experimental factor*],
+    [*Theoretical factor*],
+
+    [2], [5,110], [1,557], [69.5%], [3.28x], [35x],
+    [3], [181,596], [24,087], [86.7%], [7.54x], [207x],
+    [4], [6,913,490], [210,188], [97.0%], [32.89x], [1,225x],
+    [5], [260,980,552], [3,498,400], [98.7%], [74.60x], [7,247x],
   ),
-  caption: [Search work and measured speedup, pooled or summarized across the five test positions. Cutoffs count pruning events, not the number of individual nodes skipped.]
+  caption: [
+    Experimental node reductions compared with idealized theoretical
+    reductions, using a branching factor of 35. Experimental node counts
+    are pooled across all five test positions.
+  ]
 ) <tbl:results>
 
 Across all 20 paired tests, minimax visited 268,080,748 nodes. Alpha-beta visited 3,734,232, a
@@ -481,19 +500,34 @@ to inspect, not the minimax value of the root position.
   ]
 ) <fig:runtime>
 
-@fig:runtime shows the same trend in elapsed time. At depth five, the five minimax searches together
-took approximately 695 seconds in the supplied run, while the five alpha-beta searches took
-approximately 9.7 seconds. These timings are consistent with the node-count reduction, but the exact
-ratios should not be treated as hardware-independent performance guarantees. The test was not
-repeated, and the source files do not record the processor model, compiler version, or compiler
-optimization flags.
+The difference between the theoretical and experimental reduction factors is worth examining. At
+depth two, the theoretical factor is 35, while the experiment achieves a factor of approximately
+3.28. At depth five, the theoretical factor grows to roughly 7,247, while the measured factor
+reaches 74.60. Although the experimental results fall well short of the theoretical best case, the
+improvement becomes substantially larger as the search depth increases.
 
-It is also worth separating two different claims. The experiment provides strong evidence that
-alpha-beta reduced the amount of search for these positions. It does not show that every search will
-be 99 times faster, or that an engine using this evaluator would play well. Search efficiency and
-playing strength are related, but they are not the same thing. A strong engine also needs a useful
-evaluation function, correct game rules, good move ordering, and careful handling of special
-positions.
+There are several reasons for this difference. Most importantly, the theoretical best case assumes
+ideal move ordering. Alpha-beta is most effective when it examines the strongest candidate moves
+first, allowing it to establish restrictive alpha and beta bounds early in the search. Once these
+bounds become sufficiently restrictive, entire branches can be eliminated without being explored.
+
+The implementation used in this experiment does not include a dedicated move-ordering heuristic.
+Instead, it examines moves in the order returned by the chess library. There is no guarantee that
+this order places the most promising moves first. Consequently, the algorithm may examine several
+unnecessary branches before finding the bounds needed to prune them. This limits the amount of
+pruning that can occur.
+
+Another important difference is that the theoretical analysis assumes a relatively uniform branching
+factor. Real chess positions do not have a constant number of legal moves. Opening positions,
+complex middlegames, and simplified endgames can have very different numbers of legal continuations.
+The value of 35 is therefore a useful approximation rather than an exact description of the search
+trees used in the experiment.
+
+Despite these differences, the experiment demonstrates the practical benefit of alpha-beta pruning.
+The reduction factor increases from 3.28 at depth two to 74.60 at depth five. This suggests that the
+benefit of pruning becomes increasingly significant as the search grows deeper. While this
+implementation does not approach the theoretical best case, it still eliminates a substantial amount
+of unnecessary work without changing the resulting minimax evaluation.
 
 == Limitations and Improvements to the Experiment
 
@@ -541,4 +575,5 @@ recognize checkmate and draws, improve the evaluation function, order moves inte
 transposition table. Once those pieces are in place, lower-level optimizations can be measured
 against a much more meaningful baseline.
 
+#pagebreak()
 #bibliography("bibliography.bib")
